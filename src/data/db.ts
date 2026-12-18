@@ -31,6 +31,7 @@ export interface GenericRecord {
   createdAt: string
   updatedAt: string
   deletedAt?: string
+  source?: 'notes' | 'books' | 'flashcards' | 'events' | 'quotes'
 }
 
 export class Tris7Database extends Dexie {

@@ -71,7 +71,7 @@ export default function Planer() {
 
   const removeEvent = async () => {
     if (!selected) return
-    await db.trash.add({ ...selected, deletedAt: new Date().toISOString() })
+    await db.trash.add({ ...selected, source: 'events', deletedAt: new Date().toISOString() })
     await db.events.delete(selected.id)
     setSelectedId(null)
   }

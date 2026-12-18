@@ -5,6 +5,7 @@ import {
   CalendarDays,
   ChevronLeft,
   CircleUserRound,
+  Cloud,
   Hash,
   Menu,
   Moon,
@@ -23,6 +24,8 @@ import Planer from './modules/Planer'
 import Cytaty from './modules/Cytaty'
 import Dziennik from './modules/Dziennik'
 import Kosz from './modules/Kosz'
+import SearchOverlay from './components/SearchOverlay'
+import SyncPanel from './components/SyncPanel'
 import './App.css'
 
 type Theme = 'light' | 'dark'
@@ -63,6 +66,8 @@ function App() {
   const [songOfDay, setSongOfDay] = useState('')
   const [verseOfDay, setVerseOfDay] = useState('')
   const [todayDateKey] = useState(() => getDateKey())
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [syncOpen, setSyncOpen] = useState(false)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -191,6 +196,15 @@ function App() {
           {theme === 'light' ? <Moon /> : <Sun />}
           <span>{theme === 'light' ? 'Ciemny' : 'Jasny'}</span>
         </button>
+        <button
+          className="theme-switch"
+          type="button"
+          onClick={() => setSyncOpen(true)}
+          aria-label="Synchronizacja i kopie"
+        >
+          <Cloud />
+          <span>Synchronizacja</span>
+        </button>
       </aside>
 
       {menuOpen && (
@@ -219,7 +233,7 @@ function App() {
                 <span>{today}</span>
                 <span className="location">{locationName}</span>
               </div>
-              <button className="icon-button" type="button" aria-label="Wyszukaj">
+              <button className="icon-button" type="button" aria-label="Wyszukaj" onClick={() => setSearchOpen(true)}>
                 <Search />
               </button>
             </>
@@ -298,6 +312,8 @@ function App() {
       </main>
 
       <footer className="app-footer">L. M. B. P. V. V. M. A. – M. E.</footer>
+      {searchOpen && <SearchOverlay onClose={() => setSearchOpen(false)} />}
+      {syncOpen && <SyncPanel onClose={() => setSyncOpen(false)} />}
     </div>
   )
 }

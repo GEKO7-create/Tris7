@@ -39,7 +39,7 @@ export default function Cytaty() {
 
   const remove = async () => {
     if (!selected) return
-    await db.trash.add({ ...selected, deletedAt: new Date().toISOString() })
+    await db.trash.add({ ...selected, source: 'quotes', deletedAt: new Date().toISOString() })
     await db.quotes.delete(selected.id)
     setSelectedId(null)
   }

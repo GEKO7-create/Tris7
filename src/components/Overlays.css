@@ -1,0 +1,103 @@
+.overlay {
+  position: fixed;
+  z-index: 100;
+  inset: 0 0 var(--footer-height);
+  background: var(--bg);
+  padding: clamp(28px, 8vh, 90px) clamp(24px, 12vw, 180px);
+  overflow-y: auto;
+}
+
+.overlay-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+
+.search-input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  font-size: clamp(20px, 4vw, 36px);
+  outline: none;
+  padding: 14px 4px;
+}
+
+.search-results {
+  display: grid;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.search-result {
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 4px;
+}
+
+.search-result small {
+  color: var(--accent-strong);
+}
+
+.sync-overlay {
+  max-width: 720px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.sync-overlay h2 {
+  margin-top: 10px;
+}
+
+.sync-overlay p {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.sync-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.sync-actions button {
+  min-height: 90px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.sync-actions button svg {
+  width: 20px;
+}
+
+.sync-message {
+  margin-top: 18px;
+  color: var(--accent-strong) !important;
+}
+
+@media (max-width: 600px) {
+  .overlay {
+    padding: 70px 20px 30px;
+  }
+
+  .sync-actions {
+    grid-template-columns: 1fr;
+  }
+}

@@ -56,7 +56,7 @@ export default function Ksiazki() {
   }
 
   const remove = async (book: GenericRecord) => {
-    await db.trash.add({ ...book, deletedAt: new Date().toISOString() })
+    await db.trash.add({ ...book, source: 'books', deletedAt: new Date().toISOString() })
     await db.books.delete(book.id)
     setSelectedId(null)
   }

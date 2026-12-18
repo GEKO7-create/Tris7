@@ -109,7 +109,7 @@ export default function Notatnik() {
   }
 
   const deleteNote = async (note: GenericRecord) => {
-    await db.trash.add({ ...note, deletedAt: new Date().toISOString() })
+    await db.trash.add({ ...note, source: 'notes', deletedAt: new Date().toISOString() })
     await db.notes.delete(note.id)
     if (selectedNoteId === note.id) setSelectedNoteId(null)
   }

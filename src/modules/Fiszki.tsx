@@ -62,7 +62,7 @@ export default function Fiszki() {
   const removeCard = async (cardId: string) => {
     const card = await db.flashcards.get(cardId)
     if (!card) return
-    await db.trash.add({ ...card, deletedAt: new Date().toISOString() })
+    await db.trash.add({ ...card, source: 'flashcards', deletedAt: new Date().toISOString() })
     await db.flashcards.delete(cardId)
   }
 

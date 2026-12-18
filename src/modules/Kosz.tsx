@@ -9,7 +9,14 @@ export default function Kosz() {
   const restore = async (recordId: string) => {
     const record = await db.trash.get(recordId)
     if (!record) return
-    await db.notes.add(record)
+    const cleanRecord = { ...record }
+    delete cleanRecord.deletedAt
+    delete cleanRecord.source
+    if (record.source === 'books') await db.books.add(cleanRecord)
+    else if (record.source === 'flashcards') await db.flashcards.add(cleanRecord)
+    else if (record.source === 'events') await db.events.add(cleanRecord)
+    else if (record.source === 'quotes') await db.quotes.add(cleanRecord)
+    else await db.notes.add(cleanRecord)
     await db.trash.delete(recordId)
   }
 
