@@ -16,6 +16,7 @@ import {
   Trash2,
 } from 'lucide-react'
 import { db } from './data/db'
+import Notatnik from './modules/Notatnik'
 import './App.css'
 
 type Theme = 'light' | 'dark'
@@ -266,11 +267,15 @@ function App() {
             </section>
           </section>
         ) : (
-          <section className="module-view">
-            <ActiveIcon className="module-placeholder-icon" aria-hidden="true" />
-            <h2>{active.name}</h2>
-            <p>Moduł jest przygotowany do kolejnej fazy implementacji.</p>
-          </section>
+          activeModule === 'notatnik' ? (
+            <Notatnik />
+          ) : (
+            <section className="module-view">
+              <ActiveIcon className="module-placeholder-icon" aria-hidden="true" />
+              <h2>{active.name}</h2>
+              <p>Moduł jest przygotowany do kolejnej fazy implementacji.</p>
+            </section>
+          )
         )}
       </main>
 
