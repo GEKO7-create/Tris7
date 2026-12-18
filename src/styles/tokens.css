@@ -6,7 +6,7 @@
   --color-accent: #98fbcb;
   --color-accent-ink: #245c48;
 
-  --radius-tile: 14px;
+  --radius-tile: 12px;
   --radius-control: 10px;
   --border-width: 2px;
   --border-tile: 2px solid var(--color-ink);

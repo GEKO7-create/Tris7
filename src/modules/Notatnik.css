@@ -2,7 +2,7 @@
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 180px minmax(220px, 310px) minmax(340px, 1fr);
+  grid-template-columns: 220px 290px minmax(340px, 1fr);
 }
 
 .folder-column,
@@ -110,6 +110,7 @@
 
 .note-grid {
   display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
 
@@ -196,9 +197,13 @@
   }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 760px) {
   .notebook {
     grid-template-columns: 112px 1fr;
+  }
+
+  .note-grid {
+    grid-template-columns: 1fr;
   }
 
   .note-editor {

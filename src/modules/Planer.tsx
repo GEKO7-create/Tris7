@@ -114,7 +114,6 @@ export default function Planer() {
           <button type="button" onClick={() => void addEvent()}><Plus /> Wydarzenie</button>
         </div>
         <div className="calendar-grid">
-          {['Pon', 'Wt', 'Śr', 'Czw', 'Pt', 'Sob', 'Nie'].map((day) => <strong key={day}>{day}</strong>)}
           {Array.from({ length: mondayOffset }).map((_, index) => <div key={`empty-${index}`} />)}
           {Array.from({ length: daysInMonth }).map((_, index) => {
             const day = index + 1
