@@ -2,7 +2,7 @@
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 160px minmax(220px, 300px) minmax(340px, 1fr);
+  grid-template-columns: 180px minmax(220px, 310px) minmax(340px, 1fr);
 }
 
 .folder-column,
@@ -22,7 +22,7 @@
 .folder-button {
   width: 100%;
   min-height: 38px;
-  border: 2px solid transparent;
+  border: 0;
   border-radius: 8px;
   background: transparent;
   text-align: left;
@@ -30,7 +30,6 @@
 }
 
 .folder-button.is-active {
-  border-color: var(--text);
   background: var(--surface);
   font-weight: 600;
 }
@@ -116,7 +115,7 @@
 
 .note-card {
   min-height: 86px;
-  border: 2px solid var(--text);
+  border: 1px solid transparent;
   border-radius: 10px;
   background: var(--surface);
   color: var(--text);
@@ -129,8 +128,7 @@
 }
 
 .note-card.is-active {
-  background: var(--accent);
-  color: #171710;
+  border-color: var(--accent-strong);
 }
 
 .note-card span {
