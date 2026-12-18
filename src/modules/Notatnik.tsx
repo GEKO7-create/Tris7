@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { FolderPlus, Plus, Save, Trash2 } from 'lucide-react'
+import { FolderPlus, Plus, Save, Trash2, X } from 'lucide-react'
 import { db, type FolderRecord, type GenericRecord } from '../data/db'
+import Tile from '../components/Tile'
 import './Notatnik.css'
 
 interface NoteData {
@@ -180,16 +181,16 @@ export default function Notatnik() {
           {visibleNotes.map((note) => {
             const data = noteData(note)
             return (
-              <button
-                className={`note-card ${selectedNoteId === note.id ? 'is-active' : ''}`}
-                type="button"
+              <Tile
+                className="note-card"
+                active={selectedNoteId === note.id}
                 key={note.id}
                 onClick={() => setSelectedNoteId(note.id)}
+                title={note.title}
+                meta={data.content.split('\n').filter(Boolean)[0] ?? 'Pusta notatka'}
               >
-                <strong>{note.title}</strong>
-                <span>{data.content.split('\n').filter(Boolean)[0] ?? 'Pusta notatka'}</span>
                 {data.tags.length > 0 && <small>{data.tags.join(' · ')}</small>}
-              </button>
+              </Tile>
             )
           })}
         </div>
@@ -198,6 +199,9 @@ export default function Notatnik() {
       {selectedNote && (
         <section className="note-editor">
           <div className="editor-toolbar">
+            <button type="button" onClick={() => setSelectedNoteId(null)} title="Zamknij notatkę">
+              <X />
+            </button>
             <input
               className="note-title"
               value={selectedNote.title}

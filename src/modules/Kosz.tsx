@@ -1,10 +1,24 @@
 import { useLiveQuery } from 'dexie-react-hooks'
+import { useEffect } from 'react'
 import { RefreshCcw, Trash2 } from 'lucide-react'
 import { db } from '../data/db'
 import './Modules.css'
 
 export default function Kosz() {
   const trash = useLiveQuery(() => db.trash.toArray())
+
+  useEffect(() => {
+    const removeExpired = async () => {
+      const records = await db.trash.toArray()
+      const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000
+      await Promise.all(
+        records
+          .filter((record) => record.deletedAt && new Date(record.deletedAt).getTime() < cutoff)
+          .map((record) => db.trash.delete(record.id)),
+      )
+    }
+    void removeExpired()
+  }, [])
 
   const restore = async (recordId: string) => {
     const record = await db.trash.get(recordId)

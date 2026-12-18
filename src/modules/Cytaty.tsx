@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Plus, Trash2 } from 'lucide-react'
+import { Plus, Trash2, X } from 'lucide-react'
 import { db } from '../data/db'
+import Tile from '../components/Tile'
 import './Modules.css'
 
 interface QuoteData {
@@ -51,19 +52,21 @@ export default function Cytaty() {
           <button type="button" onClick={() => void addQuote()}><Plus /> Dodaj</button>
         </div>
         {(quotes ?? []).map((quote) => (
-          <button
+          <Tile
             className={`basic-card ${selectedId === quote.id ? 'is-active' : ''}`}
-            type="button"
             key={quote.id}
             onClick={() => setSelectedId(quote.id)}
+            title={(quote.data as QuoteData).text || 'Nowy cytat'}
+            meta={quote.title}
           >
-            <strong>{(quote.data as QuoteData).text || 'Nowy cytat'}</strong>
-            <span>{quote.title}</span>
-          </button>
+          </Tile>
         ))}
       </aside>
       {selected && (
         <section className="quote-editor">
+          <button type="button" className="detail-close" onClick={() => setSelectedId(null)} aria-label="Zamknij szczegóły">
+            <X /> Zamknij
+          </button>
           <textarea value={data.text} onChange={(event) => update({ text: event.target.value })} placeholder="Treść cytatu" />
           <input value={selected.title} onChange={(event) => update({}, event.target.value)} placeholder="Autor" />
           <input

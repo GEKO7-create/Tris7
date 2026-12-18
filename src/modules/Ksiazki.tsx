@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Plus, Trash2 } from 'lucide-react'
+import { Plus, Trash2, X } from 'lucide-react'
 import { db, type GenericRecord } from '../data/db'
+import Tile from '../components/Tile'
 import './Modules.css'
 
 interface BookData {
@@ -71,20 +72,22 @@ export default function Ksiazki() {
           const bookData = book.data as BookData
           const statusClass = bookData.status === 'W trakcie' ? 'status-w-trakcie' : bookData.status === 'Przeczytana' ? 'status-przeczytana' : 'status-do'
           return (
-            <button
+            <Tile
               className={`basic-card ${statusClass} ${selectedId === book.id ? 'is-active' : ''}`}
-              type="button"
               key={book.id}
               onClick={() => setSelectedId(book.id)}
+              title={book.title}
+              meta={`${bookData.author || 'Brak autora'} · ${bookData.status}`}
             >
-              <strong>{book.title}</strong>
-              <span>{bookData.author || 'Brak autora'} · {bookData.status}</span>
-            </button>
+            </Tile>
           )
         })}
       </aside>
       {selected && (
         <section className="basic-detail">
+          <button type="button" className="detail-close" onClick={() => setSelectedId(null)} aria-label="Zamknij szczegóły">
+            <X /> Zamknij
+          </button>
           <input
             value={selected.title}
             onChange={(event) => update({}, event.target.value)}

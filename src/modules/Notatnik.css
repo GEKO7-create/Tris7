@@ -196,7 +196,7 @@
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1024px) {
   .notebook {
     grid-template-columns: 112px 1fr;
   }

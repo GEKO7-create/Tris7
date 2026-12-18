@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { ChevronLeft, Plus, Trash2 } from 'lucide-react'
+import { ChevronLeft, Plus, Trash2, X } from 'lucide-react'
 import { db } from '../data/db'
 import './Modules.css'
 
@@ -17,7 +17,7 @@ interface EventData {
 export default function Planer() {
   const events = useLiveQuery(() => db.events.toArray())
   const [year] = useState(() => new Date().getFullYear())
-  const [month, setMonth] = useState<number | null>(null)
+  const [month, setMonth] = useState<number | null>(() => new Date().getMonth())
   const [todayKey] = useState(() => {
     const now = new Date()
     return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
@@ -76,6 +76,16 @@ export default function Planer() {
     setSelectedId(null)
   }
 
+  const moveEvent = (eventId: string, date: string) => {
+    void db.events.update(eventId, {
+      data: {
+        ...((events?.find((event) => event.id === eventId)?.data as EventData) ?? selectedData),
+        date,
+      },
+      updatedAt: new Date().toISOString(),
+    })
+  }
+
   if (month === null) {
     return (
       <div className="basic-module">
@@ -114,6 +124,17 @@ export default function Planer() {
                 className={`month-day ${dateKey === todayKey ? 'is-today' : ''}`}
                 type="button"
                 key={dateKey}
+                draggable={dayEvents.length > 0}
+                onDragStart={(event) => {
+                  const draggedId = dayEvents[0]?.id
+                  if (draggedId) event.dataTransfer.setData('text/plain', draggedId)
+                }}
+                onDragOver={(event) => event.preventDefault()}
+                onDrop={(event) => {
+                  event.preventDefault()
+                  const draggedId = event.dataTransfer.getData('text/plain')
+                  if (draggedId) moveEvent(draggedId, dateKey)
+                }}
                 onClick={() => dayEvents[0] && setSelectedId(dayEvents[0].id)}
               >
                 <small>{day}</small>
@@ -126,6 +147,9 @@ export default function Planer() {
 
       {selected && (
         <section className="event-editor">
+          <button type="button" className="detail-close" onClick={() => setSelectedId(null)} aria-label="Zamknij szczegóły">
+            <X /> Zamknij
+          </button>
           <input value={selected.title} onChange={(event) => updateEvent({}, event.target.value)} placeholder="Nazwa wydarzenia" />
           <input type="date" value={selectedData.date} onChange={(event) => updateEvent({ date: event.target.value })} />
           <label>

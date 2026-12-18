@@ -1,0 +1,37 @@
+.shared-tile {
+  width: 100%;
+  min-height: 82px;
+  border: var(--border-tile);
+  border-radius: var(--radius-tile);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding: var(--tile-padding);
+  text-align: left;
+  box-shadow: var(--shadow-tile);
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease,
+    border-color 180ms ease;
+}
+
+.shared-tile:hover {
+  transform: translateY(-1px);
+}
+
+.shared-tile.is-active {
+  border-color: var(--color-accent-ink);
+  background: color-mix(in srgb, var(--color-accent) 26%, var(--color-surface));
+}
+
+.shared-tile-title {
+  line-height: 1.25;
+}
+
+.shared-tile-meta {
+  color: var(--color-muted);
+  font-size: 13px;
+}

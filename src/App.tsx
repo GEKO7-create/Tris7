@@ -250,7 +250,7 @@ function App() {
         {activeModule === 'start' ? (
           <section className="start-view">
             <div className="day-content">
-              <article>
+              <article className="day-tile">
                 <span className="section-label">Cytat dnia</span>
                 <textarea
                   className="day-field"
@@ -260,7 +260,7 @@ function App() {
                   placeholder="Brak cytatu"
                 />
               </article>
-              <article>
+              <article className="day-tile">
                 <span className="section-label">Utwór dnia</span>
                 <input
                   className="day-field"
@@ -269,7 +269,7 @@ function App() {
                   placeholder="Brak utworu"
                 />
               </article>
-              <article>
+              <article className="day-tile">
                 <span className="section-label">Werset dnia</span>
                 <textarea
                   className="day-field"

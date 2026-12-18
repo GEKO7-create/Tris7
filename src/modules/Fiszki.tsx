@@ -22,6 +22,7 @@ export default function Fiszki() {
   const [front, setFront] = useState('')
   const [back, setBack] = useState('')
   const [reviewIndex, setReviewIndex] = useState(0)
+  const [language, setLanguage] = useState('polski')
 
   const addGroup = async () => {
     const name = groupName.trim()
@@ -86,6 +87,17 @@ export default function Fiszki() {
   return (
     <div className="basic-module">
       <aside className="basic-list">
+        <select
+          className="language-select"
+          value={language}
+          onChange={(event) => setLanguage(event.target.value)}
+          aria-label="Język zestawu"
+        >
+          <option value="polski">Polski</option>
+          <option value="angielski">Angielski</option>
+          <option value="niemiecki">Niemiecki</option>
+          <option value="hiszpanski">Hiszpański</option>
+        </select>
         <div className="flashcard-tabs">
           {(['dodaj', 'lista', 'review', 'grupy'] as const).map((item) => (
             <button className={tab === item ? 'is-active' : ''} type="button" key={item} onClick={() => setTab(item)}>
