@@ -103,7 +103,6 @@
 .notes-toolbar button {
   grid-auto-flow: column;
   gap: 6px;
-  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 8px 10px;
 }
@@ -116,7 +115,7 @@
 
 .note-card {
   min-height: 86px;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: 10px;
   background: var(--surface);
   color: var(--text);
@@ -129,7 +128,7 @@
 }
 
 .note-card.is-active {
-  border-color: var(--accent-strong);
+  background: var(--bg);
 }
 
 .note-card span {

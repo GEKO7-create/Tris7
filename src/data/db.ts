@@ -4,7 +4,9 @@ export interface FolderRecord {
   id: string
   name: string
   type: 'notebook' | 'flashcard'
+  color?: string
   sortOrder: number
+  lastVisitedAt?: string
   createdAt: string
   updatedAt: string
 }
@@ -19,6 +21,8 @@ export interface DailyEntryRecord {
   id: string
   date: string
   quote?: string
+  quoteTags?: string[]
+  quoteTag?: string
   song?: string
   verse?: string
   updatedAt: string
@@ -32,6 +36,8 @@ export interface GenericRecord {
   updatedAt: string
   deletedAt?: string
   source?: 'notes' | 'books' | 'flashcards' | 'events' | 'quotes'
+  deletedGroupId?: string
+  deletedGroupName?: string
 }
 
 export class Tris7Database extends Dexie {

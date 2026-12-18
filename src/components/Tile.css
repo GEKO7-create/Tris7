@@ -1,7 +1,7 @@
 .shared-tile {
   width: 100%;
   min-height: 118px;
-  border: var(--border-tile);
+  border: 0;
   border-radius: var(--radius-tile);
   background: var(--color-surface);
   color: var(--color-ink);
@@ -23,8 +23,7 @@
 }
 
 .shared-tile.is-active {
-  border-color: var(--color-ink);
-  background: var(--color-surface);
+  background: var(--color-canvas);
   box-shadow: none;
 }
 

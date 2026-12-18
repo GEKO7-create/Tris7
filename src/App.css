@@ -3,8 +3,8 @@
   --surface: #faf8df;
   --text: #171710;
   --muted: #777665;
-  --accent: #98fbcb;
-  --accent-strong: #5abf96;
+  --accent: #756f43;
+  --accent-strong: #756f43;
   --line: rgba(23, 23, 16, 0.12);
   --nav-width: 72px;
   --nav-collapsed-width: 78px;
@@ -31,8 +31,18 @@ body {
   color: var(--text);
 }
 
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
 button {
   color: inherit;
+  border: 0;
 }
 
 .app-shell {
@@ -57,12 +67,12 @@ button {
 .nav-collapse {
   width: 44px;
   height: 44px;
-  border: 2px solid var(--line);
+  border: 0;
   border-radius: 10px;
   background: var(--surface);
   display: grid;
   place-items: center;
-  margin: 0 auto 18px;
+  margin: 0 0 18px auto;
   padding: 0;
 }
 
@@ -82,9 +92,9 @@ button {
   width: 44px;
   height: 44px;
   min-height: 44px;
-  border: 2px solid var(--line);
+  border: 0;
   border-radius: 10px;
-  background: var(--surface);
+  background: transparent;
   display: grid;
   place-items: center;
   padding: 0;
@@ -102,7 +112,8 @@ button {
 }
 
 .module-link.is-active {
-  background: var(--surface);
+  background: var(--accent-strong);
+  color: var(--bg);
   font-weight: 600;
 }
 
@@ -110,9 +121,9 @@ button {
   width: 44px;
   min-height: 44px;
   margin-top: auto;
-  border: 2px solid var(--line);
+  border: 0;
   border-radius: 10px;
-  background: var(--surface);
+  background: transparent;
   display: grid;
   place-items: center;
   padding: 0;
@@ -142,19 +153,18 @@ button {
   display: grid;
   grid-template-columns: 44px 1fr 44px;
   align-items: center;
-  border-bottom: 1px solid var(--line);
 }
 
 .topbar h1 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   margin: 0;
   text-align: center;
   font-size: 20px;
   font-weight: 600;
   grid-column: 2;
-}
-
-.topbar > .menu-button {
-  grid-column: 1;
 }
 
 .topbar > .today-place {
@@ -163,6 +173,13 @@ button {
 
 .topbar > .icon-button {
   grid-column: 3;
+}
+
+.topbar > .topbar-leading {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  justify-self: start;
 }
 
 .today-place {
@@ -206,6 +223,10 @@ button {
   justify-self: end;
 }
 
+.start-theme-button {
+  display: none;
+}
+
 .icon-button svg {
   width: 21px;
   height: 21px;
@@ -225,6 +246,15 @@ button {
   padding: 28px 24px 48px;
 }
 
+.start-detail-view {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+  align-content: start;
+  gap: 24px;
+  padding: 28px 24px 48px;
+}
+
 .day-content {
   display: grid;
   align-content: start;
@@ -234,7 +264,7 @@ button {
 
 .day-tile {
   min-height: 112px;
-  border: 2px solid var(--text);
+  border: 0;
   border-radius: 14px;
   background: var(--surface);
   padding: 16px;
@@ -248,10 +278,6 @@ button {
   font-weight: 600;
   letter-spacing: 0.02em;
   margin: 0 0 12px;
-}
-
-:root[data-theme='light'] .section-label {
-  color: #756f43;
 }
 
 .empty-state {
@@ -280,13 +306,89 @@ button {
   border-bottom-color: var(--line);
 }
 
+.day-tags-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.day-tags-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.day-tag-chip {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--text);
+  padding: 4px 8px 4px 12px;
+}
+
+.day-tag-chip button {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.day-tag-chip svg {
+  width: 14px;
+  height: 14px;
+}
+
+.day-tag-entry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.day-tag-entry input {
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  outline: none;
+  padding: 9px 8px;
+}
+
+.daily-entry-error {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .remember-panel {
+  position: relative;
   align-self: start;
   margin-top: 18px;
-  border: 2px solid var(--text);
+  border: 0;
   border-radius: 14px;
   background: var(--surface);
   padding: 16px;
+}
+
+.remember-panel::before {
+  position: absolute;
+  top: 0;
+  right: 14px;
+  left: 14px;
+  height: 1px;
+  background: var(--accent-strong);
+  opacity: 0.55;
+  content: '';
 }
 
 .module-view {
@@ -326,16 +428,11 @@ button {
   display: grid;
   place-items: center;
   background: var(--bg);
-  border-top: 1px solid var(--line);
   color: var(--accent-strong);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.12em;
   transition: color 240ms ease, background-color 240ms ease;
-}
-
-:root[data-theme='light'] .app-footer {
-  color: #6b694f;
 }
 
 .app-shell.nav-collapsed .side-nav {
@@ -390,6 +487,10 @@ button {
   }
 
   .start-view {
+    grid-template-columns: 1fr;
+  }
+
+  .start-detail-view {
     grid-template-columns: 1fr;
   }
 
@@ -460,34 +561,68 @@ button {
   .topbar {
     height: 68px;
     padding-inline: 8px;
+    grid-template-columns: 84px minmax(0, 1fr) 84px;
+  }
+
+  .topbar-leading {
+    gap: 4px;
+  }
+
+  .module-settings-button {
+    display: none;
+  }
+
+  .module-header-action-button {
+    display: grid;
   }
 
   .today-place {
     flex-direction: column;
     align-items: center;
-    gap: 0;
-    font-size: 13px;
+    gap: 2px;
+    font-size: 20px;
     white-space: nowrap;
   }
 
   .today-main {
-    gap: 6px;
+    gap: 7px;
+    font-size: 20px;
+    font-weight: 700;
   }
 
   .today-full {
     display: block;
-    font-size: 9px;
-    line-height: 1;
-    font-weight: 500;
+    color: var(--accent-strong);
+    font-size: 13px;
+    line-height: 1.15;
+    font-weight: 700;
   }
 
-  .app-shell.is-start-view .start-menu-button,
-  .app-shell.is-start-view .start-search-button {
+  .app-shell.is-iphone.is-start-view .start-menu-button,
+  .app-shell.is-iphone.is-start-view .start-search-button {
     display: none;
   }
 
+  .app-shell.is-start-view .start-theme-button {
+    display: grid;
+  }
+
+  .app-shell.is-iphone.is-start-view:not(.is-start-detail-view) .day-content {
+    display: none;
+  }
+
+  .app-shell.is-iphone.is-start-view:not(.is-start-detail-view) .remember-panel {
+    border: 0;
+    background: var(--bg);
+  }
+
+  .app-shell.is-iphone.is-start-view:not(.is-start-detail-view) .remember-panel h2 {
+    font-size: 17px;
+  }
+
   .location {
-    font-size: 11px;
+    font-size: 18px;
+    font-weight: 600;
   }
 
   .start-view {
@@ -496,35 +631,58 @@ button {
     padding: 18px 14px 38px;
   }
 
-  .phone-module-grid {
+  .app-shell.is-iphone .phone-module-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 12px;
   }
 
-  .phone-module-tile {
-    aspect-ratio: 1.08;
+  .app-shell.is-iphone .phone-module-tile {
+    aspect-ratio: 1;
     width: 100%;
-    min-height: 112px;
-    border: 2px solid var(--text);
-    border-radius: 16px;
-    background: var(--surface);
-    color: var(--text);
+    min-height: 0;
+    border: 0;
+    border-radius: 14px;
+    background: var(--bg);
+    color: var(--accent-strong);
     display: grid;
     place-items: center;
-    font-size: 20px;
-    font-weight: 800;
+    padding: 12px;
   }
 
-  .phone-module-tile svg {
-    width: 44px;
-    height: 44px;
-    stroke-width: 2;
+  .app-shell.is-iphone .phone-module-tile svg {
+    width: 34px;
+    height: 34px;
+    stroke-width: 2.5;
   }
 
-  .day-content,
-  .remember-panel {
-    display: none;
+  .start-detail-view {
+    display: block;
+    padding: 18px 14px 38px;
+  }
+
+  .start-detail-view .day-content {
+    display: grid;
+  }
+
+  .start-detail-view .remember-panel {
+    display: block;
+    margin-top: 12px;
+  }
+
+  .app-shell.is-iphone.is-start-detail-view .day-tile,
+  .app-shell.is-iphone.is-start-detail-view .remember-panel {
+    border: 0;
+    background: var(--bg);
+  }
+
+  .app-shell.is-iphone.is-start-detail-view .remember-panel {
+    padding-top: 18px;
+  }
+
+  .app-shell.is-iphone.is-start-detail-view .section-label,
+  .app-shell.is-iphone.is-start-detail-view .remember-panel h2 {
+    font-size: 17px;
   }
 
   .day-content {
@@ -533,7 +691,7 @@ button {
 
   .day-tile {
     min-height: 104px;
-    border: 2px solid var(--text);
+    border: 0;
     border-radius: 14px;
     padding: 12px 14px;
   }
@@ -549,7 +707,7 @@ button {
 
   .remember-panel {
     min-height: 104px;
-    border: 2px solid var(--text);
+    border: 0;
     border-radius: 14px;
     padding: 12px 14px;
   }

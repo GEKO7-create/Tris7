@@ -1,0 +1,58 @@
+export const groupColors = [
+  { name: 'Czerwony', value: '#F07575' },
+  { name: 'Koralowy', value: '#F09E75' },
+  { name: 'Pomarańczowy', value: '#F0C775' },
+  { name: 'Bursztynowy', value: '#F0F075' },
+  { name: 'Cytrynowy', value: '#C7F075' },
+  { name: 'Limonkowy', value: '#9EF075' },
+  { name: 'Zielony', value: '#75F075' },
+  { name: 'Miętowy', value: '#75F09E' },
+  { name: 'Szmaragdowy', value: '#75F0C7' },
+  { name: 'Turkusowy', value: '#75F0F0' },
+  { name: 'Akwamarynowy', value: '#75C7F0' },
+  { name: 'Cyjanowy', value: '#759EF0' },
+  { name: 'Błękitny', value: '#7575F0' },
+  { name: 'Chabrowy', value: '#9E75F0' },
+  { name: 'Indygo', value: '#C775F0' },
+  { name: 'Fioletowy', value: '#F075F0' },
+  { name: 'Purpurowy', value: '#F075C7' },
+  { name: 'Różowy', value: '#F0759E' },
+]
+
+export const defaultGroupColor = groupColors[0].value
+
+const legacyGroupColorMap: Record<string, string> = {
+  '#F3DDE2': groupColors[0].value,
+  '#F7E1D2': groupColors[1].value,
+  '#F6E8CE': groupColors[2].value,
+  '#F3EFCA': groupColors[3].value,
+  '#DDE8D5': groupColors[4].value,
+  '#D7EBDD': groupColors[5].value,
+  '#D7ECEA': groupColors[6].value,
+  '#DDEAF5': groupColors[7].value,
+  '#E7DFF2': groupColors[8].value,
+  '#EFDEEA': groupColors[9].value,
+  '#DEE3F4': groupColors[10].value,
+  '#EDE2D0': groupColors[11].value,
+  '#F2D5DC': groupColors[0].value,
+  '#F6DCCB': groupColors[1].value,
+  '#F4E2C2': groupColors[2].value,
+  '#F1ECC0': groupColors[3].value,
+  '#D7E6CE': groupColors[4].value,
+  '#D1E9D8': groupColors[5].value,
+  '#CFE9E6': groupColors[6].value,
+  '#D4E7F5': groupColors[7].value,
+  '#E2D8F0': groupColors[8].value,
+  '#ECD4E4': groupColors[9].value,
+  '#D7DFF3': groupColors[10].value,
+  '#EADCC8': groupColors[11].value,
+  '#F3CFC8': groupColors[12].value,
+  '#F2E3A7': groupColors[13].value,
+  '#DDE9B7': groupColors[14].value,
+  '#BFE3DA': groupColors[15].value,
+  '#C5DDF0': groupColors[16].value,
+  '#DCCDEB': groupColors[17].value,
+}
+
+export const getGroupColor = (color?: string) =>
+  color ? legacyGroupColorMap[color.toUpperCase()] ?? color : defaultGroupColor
