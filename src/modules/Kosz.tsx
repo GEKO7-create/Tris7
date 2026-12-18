@@ -43,7 +43,7 @@ export default function Kosz() {
     <div className="basic-module">
       <section className="trash-list">
         {(trash ?? []).map((record) => (
-          <article className="trash-card" key={record.id}>
+          <article className="trash-card shared-tile" key={record.id}>
             <div>
               <strong>{record.title}</strong>
               <span>

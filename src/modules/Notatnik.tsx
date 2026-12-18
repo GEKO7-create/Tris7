@@ -187,7 +187,7 @@ export default function Notatnik() {
                 key={note.id}
                 onClick={() => setSelectedNoteId(note.id)}
                 title={note.title}
-                meta={data.content.split('\n').filter(Boolean)[0] ?? 'Pusta notatka'}
+                meta={`${new Intl.DateTimeFormat('pl-PL').format(new Date(note.createdAt))} · ${data.content.split('\n').filter(Boolean)[0] ?? 'Pusta notatka'}`}
               >
                 {data.tags.length > 0 && <small>{data.tags.join(' · ')}</small>}
               </Tile>

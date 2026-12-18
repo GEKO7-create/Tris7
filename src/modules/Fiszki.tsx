@@ -23,6 +23,9 @@ export default function Fiszki() {
   const [back, setBack] = useState('')
   const [reviewIndex, setReviewIndex] = useState(0)
   const [language, setLanguage] = useState('polski')
+  const [reviewMode, setReviewMode] = useState<'infinite' | 'limited'>('infinite')
+  const [reviewLimit, setReviewLimit] = useState(12)
+  const [reviewNow] = useState(() => Date.now())
 
   const addGroup = async () => {
     const name = groupName.trim()
@@ -67,7 +70,12 @@ export default function Fiszki() {
     await db.flashcards.delete(cardId)
   }
 
-  const reviewCard = cards?.[reviewIndex]
+  const dueCards = (cards ?? []).filter((card) => {
+    const data = card.data as FlashcardData
+    return new Date(data.dueAt).getTime() <= reviewNow
+  })
+  const reviewQueue = reviewMode === 'limited' ? dueCards.slice(0, reviewLimit) : dueCards
+  const reviewCard = reviewQueue[reviewIndex % Math.max(reviewQueue.length, 1)]
   const reviewData = reviewCard?.data as FlashcardData | undefined
 
   const answerReview = (rating: 'again' | 'hard' | 'good' | 'easy') => {
@@ -81,7 +89,7 @@ export default function Fiszki() {
       data: { ...data, interval, dueAt: due.toISOString() },
       updatedAt: new Date().toISOString(),
     })
-    setReviewIndex((current) => (current + 1) % (cards?.length ?? 1))
+    setReviewIndex((current) => (current + 1) % Math.max(reviewQueue.length, 1))
   }
 
   return (
@@ -143,6 +151,20 @@ export default function Fiszki() {
 
       {tab === 'review' && (
         <section>
+          <div className="review-options">
+            <select value={reviewMode} onChange={(event) => setReviewMode(event.target.value as 'infinite' | 'limited')}>
+              <option value="infinite">Nieskończony</option>
+              <option value="limited">Określona liczba</option>
+            </select>
+            {reviewMode === 'limited' && (
+              <input
+                type="number"
+                min="1"
+                value={reviewLimit}
+                onChange={(event) => setReviewLimit(Math.max(1, Number(event.target.value) || 1))}
+              />
+            )}
+          </div>
           {reviewCard ? (
             <>
               <article className="review-card">

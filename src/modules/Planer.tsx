@@ -23,6 +23,7 @@ export default function Planer() {
     return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
   })
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [selectedDate, setSelectedDate] = useState(() => todayKey)
   const selected = events?.find((event) => event.id === selectedId) ?? null
   const selectedData = (selected?.data as EventData | undefined) ?? {
     date: '',
@@ -121,7 +122,7 @@ export default function Planer() {
             const dayEvents = (events ?? []).filter((event) => (event.data as EventData).date === dateKey)
             return (
               <button
-                className={`month-day ${dateKey === todayKey ? 'is-today' : ''}`}
+                className={`month-day ${dateKey === todayKey ? 'is-today' : ''} ${dateKey === selectedDate ? 'is-selected' : ''}`}
                 type="button"
                 key={dateKey}
                 draggable={dayEvents.length > 0}
@@ -135,7 +136,10 @@ export default function Planer() {
                   const draggedId = event.dataTransfer.getData('text/plain')
                   if (draggedId) moveEvent(draggedId, dateKey)
                 }}
-                onClick={() => dayEvents[0] && setSelectedId(dayEvents[0].id)}
+                onClick={() => {
+                  setSelectedDate(dateKey)
+                  if (dayEvents[0]) setSelectedId(dayEvents[0].id)
+                }}
               >
                 <small>{day}</small>
                 {dayEvents.map((event) => <span key={event.id}>{event.title}</span>)}
