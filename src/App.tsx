@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   Archive,
   BookOpen,
@@ -79,15 +79,14 @@ function App() {
     )
   }, [])
 
-  const today = useMemo(
-    () =>
-      new Intl.DateTimeFormat('pl-PL', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-      }).format(new Date()),
-    [],
-  )
+  const [today] = useState(() => {
+    const formatter = new Intl.DateTimeFormat('pl-PL', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+    })
+    return formatter.format(new Date())
+  })
 
   const active = modules.find((module) => module.id === activeModule)!
   const ActiveIcon = active.icon
