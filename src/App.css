@@ -445,14 +445,15 @@ button {
 @media (max-width: 600px) {
   .topbar {
     height: 68px;
-    padding-inline: 12px;
+    padding-inline: 8px;
   }
 
   .today-place {
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
-    gap: 1px;
+    gap: 6px;
     font-size: 13px;
+    white-space: nowrap;
   }
 
   .location {
@@ -460,7 +461,36 @@ button {
   }
 
   .start-view {
-    padding: 32px 24px 40px;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 18px 14px 38px;
+  }
+
+  .day-content {
+    gap: 12px;
+  }
+
+  .day-tile {
+    min-height: 104px;
+    border: 2px solid var(--text);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+
+  .section-label {
+    margin-bottom: 8px;
+    font-size: 15px;
+  }
+
+  .day-field {
+    min-height: 44px;
+  }
+
+  .remember-panel {
+    min-height: 104px;
+    border: 2px solid var(--text);
+    border-radius: 14px;
+    padding: 12px 14px;
   }
 }
 
