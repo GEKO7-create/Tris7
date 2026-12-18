@@ -17,6 +17,12 @@ import {
 } from 'lucide-react'
 import { db } from './data/db'
 import Notatnik from './modules/Notatnik'
+import Ksiazki from './modules/Ksiazki'
+import Fiszki from './modules/Fiszki'
+import Planer from './modules/Planer'
+import Cytaty from './modules/Cytaty'
+import Dziennik from './modules/Dziennik'
+import Kosz from './modules/Kosz'
 import './App.css'
 
 type Theme = 'light' | 'dark'
@@ -269,6 +275,18 @@ function App() {
         ) : (
           activeModule === 'notatnik' ? (
             <Notatnik />
+          ) : activeModule === 'ksiazki' ? (
+            <Ksiazki />
+          ) : activeModule === 'fiszki' ? (
+            <Fiszki />
+          ) : activeModule === 'planer' ? (
+            <Planer />
+          ) : activeModule === 'cytaty' ? (
+            <Cytaty />
+          ) : activeModule === 'dziennik' ? (
+            <Dziennik />
+          ) : activeModule === 'kosz' ? (
+            <Kosz />
           ) : (
             <section className="module-view">
               <ActiveIcon className="module-placeholder-icon" aria-hidden="true" />
