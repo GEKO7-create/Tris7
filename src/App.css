@@ -1,13 +1,13 @@
 :root {
   --bg: #f5f3ce;
-  --surface: #faf8df;
+  --surface: #f7f5d8;
   --text: #171710;
   --muted: #777665;
   --accent: #98fbcb;
   --accent-strong: #5abf96;
   --line: rgba(23, 23, 16, 0.12);
-  --nav-width: 232px;
-  --nav-collapsed-width: 78px;
+  --nav-width: 180px;
+  --nav-collapsed-width: 72px;
   --footer-height: 34px;
 }
 
@@ -48,17 +48,17 @@ button {
   width: var(--nav-width);
   display: flex;
   flex-direction: column;
-  padding: 18px 12px 12px;
+  padding: 14px 10px 10px;
   background: var(--bg);
   border-right: 1px solid var(--line);
   transition: width 220ms ease, transform 220ms ease;
 }
 
 .nav-collapse {
-  width: 40px;
-  height: 40px;
-  border: 0;
-  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  border: 2px solid var(--text);
+  border-radius: 9px;
   background: transparent;
   display: grid;
   place-items: center;
@@ -66,32 +66,33 @@ button {
 }
 
 .nav-collapse svg {
-  width: 20px;
+  width: 17px;
   transition: transform 220ms ease;
 }
 
 .module-list {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 7px;
+  margin-top: 14px;
 }
 
 .module-link {
   width: 100%;
-  min-height: 46px;
-  border: 0;
-  border-radius: 12px;
-  background: transparent;
+  min-height: 42px;
+  border: 2px solid transparent;
+  border-radius: 9px;
+  background: var(--surface);
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 8px 12px;
+  padding: 7px 9px;
   text-align: left;
 }
 
 .module-link svg {
-  width: 21px;
-  height: 21px;
+  width: 19px;
+  height: 19px;
   flex: 0 0 auto;
   stroke-width: 1.7;
 }
@@ -101,16 +102,17 @@ button {
 }
 
 .module-link.is-active {
-  background: var(--surface);
+  border-color: var(--text);
   font-weight: 600;
 }
 
 .theme-switch {
-  min-height: 44px;
+  min-height: 42px;
   margin-top: auto;
   border: 0;
-  border-radius: 12px;
-  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 9px;
+  background: var(--surface);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -132,8 +134,8 @@ button {
 }
 
 .topbar {
-  height: 76px;
-  padding: 0 34px;
+  height: 72px;
+  padding: 0 24px;
   display: grid;
   grid-template-columns: 44px 1fr 44px;
   align-items: center;
@@ -152,7 +154,7 @@ button {
   justify-content: center;
   align-items: baseline;
   gap: 12px;
-  text-transform: lowercase;
+  text-transform: none;
   font-weight: 500;
 }
 
@@ -188,20 +190,25 @@ button {
 .start-view {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
-  gap: clamp(28px, 5vw, 72px);
-  padding: clamp(30px, 6vh, 64px) clamp(28px, 7vw, 100px) 48px;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 280px);
+  gap: clamp(24px, 4vw, 48px);
+  padding: clamp(26px, 5vh, 52px) clamp(24px, 6vw, 72px) 48px;
 }
 
 .day-content {
   display: grid;
   align-content: start;
-  gap: clamp(34px, 7vh, 70px);
-  max-width: 760px;
+  grid-template-columns: repeat(2, minmax(180px, 1fr));
+  gap: 16px;
+  max-width: 720px;
 }
 
 .day-content article {
-  min-height: 58px;
+  min-height: 118px;
+  border: 2px solid var(--text);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 16px;
 }
 
 .section-label,
@@ -246,7 +253,15 @@ button {
 
 .remember-panel {
   align-self: start;
-  margin-top: 18px;
+  margin-top: 0;
+  border: 2px solid var(--text);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 16px;
+}
+
+.remember-panel h2 {
+  margin-bottom: 10px;
 }
 
 .module-view {
@@ -259,6 +274,14 @@ button {
   text-align: center;
   color: var(--muted);
   padding: 32px;
+}
+
+.module-placeholder-icon {
+  border: 2px solid var(--text);
+  border-radius: 12px;
+  width: 54px;
+  height: 54px;
+  padding: 12px;
 }
 
 .module-view h2 {
@@ -364,12 +387,16 @@ button {
   .remember-panel {
     margin-top: 0;
   }
+
+  .day-content {
+    max-width: none;
+  }
 }
 
 @media (max-width: 600px) {
   .topbar {
-    height: 68px;
-    padding-inline: 12px;
+    height: 62px;
+    padding-inline: 8px;
   }
 
   .today-place {
@@ -384,7 +411,28 @@ button {
   }
 
   .start-view {
-    padding: 32px 24px 40px;
+    padding: 18px 14px 38px;
+  }
+
+  .day-content {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .day-content article {
+    min-height: 88px;
+    border-width: 2px;
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .remember-panel {
+    border-width: 2px;
+    border-radius: 10px;
+  }
+
+  .app-shell.nav-collapsed .side-nav {
+    width: min(290px, 84vw);
   }
 }
 

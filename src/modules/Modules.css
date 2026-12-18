@@ -4,7 +4,7 @@
   display: grid;
   grid-template-columns: minmax(220px, 320px) 1fr;
   gap: 16px;
-  padding: 18px;
+  padding: 14px;
 }
 
 .basic-list,
@@ -78,7 +78,7 @@
   width: 100%;
   min-height: 74px;
   margin-bottom: 8px;
-  border: 1px solid transparent;
+  border: 2px solid var(--text);
   border-radius: 10px;
   background: var(--surface);
   color: var(--text);
@@ -91,7 +91,8 @@
 }
 
 .basic-card.is-active {
-  border-color: var(--accent-strong);
+  background: var(--accent);
+  color: #171710;
 }
 
 .basic-card span,
@@ -188,7 +189,8 @@
   place-items: center;
   text-align: center;
   padding: 30px;
-  border-right: 0;
+  border: 2px solid var(--text);
+  border-right: 2px solid var(--text);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
 }
 
@@ -206,14 +208,16 @@
 
 .year-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(120px, 1fr));
+  grid-template-columns: repeat(4, minmax(130px, 1fr));
   gap: 12px;
   border-right: 0;
   overflow-y: auto;
 }
 
 .year-card {
-  min-height: 150px;
+  min-height: 140px;
+  border: 2px solid var(--text);
+  border-radius: 12px;
   padding: 14px;
   text-align: left;
 }
@@ -238,6 +242,7 @@
 
 .month-day {
   min-height: 92px;
+  border: 2px solid var(--text);
   padding: 7px;
   text-align: left;
 }
