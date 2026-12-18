@@ -68,6 +68,21 @@ function App() {
   const [todayDateKey] = useState(() => getDateKey())
   const [searchOpen, setSearchOpen] = useState(false)
   const [syncOpen, setSyncOpen] = useState(false)
+  const [phoneToday] = useState(() => {
+    const now = new Date()
+    const day = String(now.getDate()).padStart(2, '0')
+    const month = String(now.getMonth() + 1).padStart(2, '0')
+    const year = now.getFullYear()
+    const full = new Intl.DateTimeFormat('pl-PL', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    }).format(now)
+    return {
+      numeric: `${day}-${month}-${year} r.`,
+      full: `${full} r.`,
+    }
+  })
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -139,15 +154,6 @@ function App() {
     )
   }, [])
 
-  const [today] = useState(() => {
-    const formatter = new Intl.DateTimeFormat('pl-PL', {
-      weekday: 'long',
-      day: 'numeric',
-      month: 'long',
-    })
-    return formatter.format(new Date())
-  })
-
   const active = modules.find((module) => module.id === activeModule)!
   const ActiveIcon = active.icon
 
@@ -157,7 +163,7 @@ function App() {
   }
 
   return (
-    <div className={`app-shell ${navCollapsed ? 'nav-collapsed' : ''}`}>
+    <div className={`app-shell ${navCollapsed ? 'nav-collapsed' : ''} ${activeModule === 'start' ? 'is-start-view' : ''}`}>
       <aside className={`side-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Nawigacja">
         <button
           className="nav-collapse"
@@ -219,7 +225,7 @@ function App() {
       <main className="main-area">
         <header className="topbar">
           <button
-            className="icon-button menu-button"
+            className="icon-button menu-button start-menu-button"
             type="button"
             onClick={() => setMenuOpen(true)}
             aria-label="Otwórz menu"
@@ -230,10 +236,13 @@ function App() {
           {activeModule === 'start' ? (
             <>
               <div className="today-place">
-                <span>{today}</span>
-                <span className="location">{locationName}</span>
+                <div className="today-main">
+                  <span>{phoneToday.numeric}</span>
+                  <span className="location">{locationName}</span>
+                </div>
+                <span className="today-full">{phoneToday.full}</span>
               </div>
-              <button className="icon-button" type="button" aria-label="Wyszukaj" onClick={() => setSearchOpen(true)}>
+              <button className="icon-button start-search-button" type="button" aria-label="Wyszukaj" onClick={() => setSearchOpen(true)}>
                 <Search />
               </button>
             </>
@@ -249,6 +258,22 @@ function App() {
 
         {activeModule === 'start' ? (
           <section className="start-view">
+            <div className="phone-module-grid">
+              {[modules[0], modules[1], modules[2], modules[3], modules[4], modules[5]].map((module, index) => {
+                const Icon = module.icon
+                return (
+                  <button
+                    className="phone-module-tile"
+                    type="button"
+                    key={module.id}
+                    onClick={() => openModule(module.id)}
+                    aria-label={module.name}
+                  >
+                    {index === 0 ? <Icon /> : <span>{index}</span>}
+                  </button>
+                )
+              })}
+            </div>
             <div className="day-content">
               <article className="day-tile">
                 <span className="section-label">Cytat dnia</span>
@@ -280,7 +305,6 @@ function App() {
                 />
               </article>
             </div>
-
             <section className="remember-panel">
               <h2>Pamiętaj o:</h2>
               <p className="empty-state">Brak elementów „Na teraz”</p>
