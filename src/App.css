@@ -223,6 +223,27 @@ button {
   margin: 0;
 }
 
+.day-field {
+  width: 100%;
+  resize: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  padding: 4px 0 8px;
+  outline: none;
+  line-height: 1.55;
+}
+
+.day-field::placeholder {
+  color: var(--muted);
+}
+
+.day-field:focus {
+  border-bottom-color: var(--line);
+}
+
 .remember-panel {
   align-self: start;
   margin-top: 18px;

@@ -15,6 +15,7 @@ import {
   Sun,
   Trash2,
 } from 'lucide-react'
+import { db } from './data/db'
 import './App.css'
 
 type Theme = 'light' | 'dark'
@@ -27,6 +28,10 @@ type ModuleId =
   | 'cytaty'
   | 'dziennik'
   | 'kosz'
+
+function getDateKey(date = new Date()) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
 
 const modules: Array<{ id: ModuleId; name: string; icon: typeof NotebookPen }> = [
   { id: 'start', name: 'Start', icon: CircleUserRound },
@@ -47,11 +52,54 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [navCollapsed, setNavCollapsed] = useState(false)
   const [locationName, setLocationName] = useState('--')
+  const [quoteOfDay, setQuoteOfDay] = useState('')
+  const [songOfDay, setSongOfDay] = useState('')
+  const [verseOfDay, setVerseOfDay] = useState('')
+  const [todayDateKey] = useState(() => getDateKey())
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     localStorage.setItem('tris7-theme', theme)
   }, [theme])
+
+  useEffect(() => {
+    const now = new Date()
+    const dateKey = getDateKey(now)
+    let activeDateKey = dateKey
+
+    void db.dailyEntries.get(dateKey).then((entry) => {
+      setQuoteOfDay(entry?.quote ?? '')
+      setSongOfDay(entry?.song ?? '')
+      setVerseOfDay(entry?.verse ?? '')
+    })
+
+    const midnightTimer = window.setInterval(() => {
+      const next = new Date()
+      const nextDateKey = getDateKey(next)
+      if (activeDateKey !== nextDateKey) {
+        activeDateKey = nextDateKey
+        window.location.reload()
+      }
+    }, 60_000)
+
+    return () => window.clearInterval(midnightTimer)
+  }, [])
+
+  useEffect(() => {
+    if (!todayDateKey) return
+    const saveTimer = window.setTimeout(() => {
+      void db.dailyEntries.put({
+        id: todayDateKey,
+        date: todayDateKey,
+        quote: quoteOfDay,
+        song: songOfDay,
+        verse: verseOfDay,
+        updatedAt: new Date().toISOString(),
+      })
+    }, 300)
+
+    return () => window.clearTimeout(saveTimer)
+  }, [quoteOfDay, songOfDay, todayDateKey, verseOfDay])
 
   useEffect(() => {
     if (!navigator.geolocation) return
@@ -183,15 +231,32 @@ function App() {
             <div className="day-content">
               <article>
                 <span className="section-label">Cytat dnia</span>
-                <p className="empty-state">Brak cytatu</p>
+                <textarea
+                  className="day-field"
+                  rows={2}
+                  value={quoteOfDay}
+                  onChange={(event) => setQuoteOfDay(event.target.value)}
+                  placeholder="Brak cytatu"
+                />
               </article>
               <article>
                 <span className="section-label">Utwór dnia</span>
-                <p className="empty-state">Brak utworu</p>
+                <input
+                  className="day-field"
+                  value={songOfDay}
+                  onChange={(event) => setSongOfDay(event.target.value)}
+                  placeholder="Brak utworu"
+                />
               </article>
               <article>
                 <span className="section-label">Werset dnia</span>
-                <p className="empty-state">Brak wersetu</p>
+                <textarea
+                  className="day-field"
+                  rows={2}
+                  value={verseOfDay}
+                  onChange={(event) => setVerseOfDay(event.target.value)}
+                  placeholder="Brak wersetu"
+                />
               </article>
             </div>
 
