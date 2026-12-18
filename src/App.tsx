@@ -73,7 +73,6 @@ function App() {
   const [trashHeaderAction, setTrashHeaderAction] = useState<TrashHeaderAction | null>(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [navCollapsed, setNavCollapsed] = useState(false)
-  const [locationName, setLocationName] = useState('--')
   const [quoteOfDay, setQuoteOfDay] = useState('')
   const [quoteTagsOfDay, setQuoteTagsOfDay] = useState<string[]>([])
   const [quoteTagInput, setQuoteTagInput] = useState('')
@@ -155,32 +154,6 @@ function App() {
 
     return () => window.clearTimeout(saveTimer)
   }, [dailyEntryLoaded, quoteOfDay, quoteTagsOfDay, songOfDay, todayDateKey, verseOfDay])
-
-  useEffect(() => {
-    if (!navigator.geolocation) return
-
-    navigator.geolocation.getCurrentPosition(
-      async ({ coords }) => {
-        try {
-          const response = await fetch(
-            `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${coords.latitude}&lon=${coords.longitude}`,
-            { headers: { 'Accept-Language': 'pl' } },
-          )
-          if (!response.ok) throw new Error('Nie udało się pobrać lokalizacji')
-          const data = (await response.json()) as {
-            address?: { city?: string; town?: string; village?: string }
-          }
-          setLocationName(
-            data.address?.city ?? data.address?.town ?? data.address?.village ?? '--',
-          )
-        } catch {
-          setLocationName('--')
-        }
-      },
-      () => setLocationName('--'),
-      { enableHighAccuracy: false, timeout: 8000, maximumAge: 3600000 },
-    )
-  }, [])
 
   const active = modules.find((module) => module.id === activeModule)!
   const ActiveIcon = active.icon
@@ -381,7 +354,7 @@ function App() {
               <div className="today-place">
                 <div className="today-main">
                   <span>{phoneToday.numeric}</span>
-                  <span className="location">{locationName}</span>
+                  <span className="location">--</span>
                 </div>
                 <span className="today-full">{phoneToday.full}</span>
               </div>

@@ -26,3 +26,6 @@ dist-ssr
 .env
 .env.*
 coverage
+
+# Local data backups
+tris7-backup-*.json
